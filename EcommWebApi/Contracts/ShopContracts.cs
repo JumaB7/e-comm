@@ -162,18 +162,3 @@ public record ConfirmPasswordResetRequest(string Token, string Password);
 public record MessageModel(string Message, string? ResetLink = null);
 
 public record HealthResponse(string Status);
-
-public record StarterLineModel(string Sku, string Name, int Qty, string Detail);
-
-public record ShopDefaultsModel(
-    string CustomerEmail,
-    string AdminEmail,
-    string Name,
-    string Phone,
-    string Street,
-    string Suburb,
-    string City,
-    string Province,
-    string PostalCode,
-    string Delivery,
-    List<StarterLineModel> Bag);

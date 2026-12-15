@@ -8,7 +8,6 @@ using EcommWebApi.Services.Cart;
 using EcommWebApi.Services.Email;
 using EcommWebApi.Services.Orders;
 using EcommWebApi.Services.Products;
-using EcommWebApi.Services.Shop;
 using EcommWebApi.Services.Stock;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
@@ -63,7 +62,6 @@ builder.Services.AddSingleton<IProductImageStore, BlobProductImageStore>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<ICartService, CartService>();
-builder.Services.AddScoped<IShopService, ShopService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 var resendApiKey = builder.Configuration["Resend:ApiKey"]
     ?? builder.Configuration["RESEND_API_KEY"]

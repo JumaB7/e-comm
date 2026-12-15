@@ -506,7 +506,7 @@ What lives in the **service**, not the controller:
 
 **Why an interface even with one implementation**
 
-- Same registration style as `IOrderService`, `IProductService`, `ICartService`, `IShopService` — auth is not special.
+- Same registration style as `IOrderService`, `IProductService`, `ICartService` — auth is not special.
 - Controllers depend on the port; tests can substitute a fake without `WebApplicationFactory` for every rule.
 - Email already swaps (`IEmailSender`). Auth is the next likely swap (mock users, external IdP). The interface is cheap insurance.
 

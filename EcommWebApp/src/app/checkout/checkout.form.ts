@@ -14,13 +14,19 @@ export type CheckoutForm = FormGroup<{
 
 export function checkoutForm(): CheckoutForm {
   return new FormGroup({
-    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
     phone: new FormControl('', { nonNullable: true, validators: [saMobileValidator()] }),
     fullName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     street: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     suburb: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     city: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     province: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    postalCode: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^\d{4}$/)] }),
+    postalCode: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/^\d{4}$/)],
+    }),
   });
 }

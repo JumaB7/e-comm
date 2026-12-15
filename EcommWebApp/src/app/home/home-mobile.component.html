@@ -2,7 +2,8 @@
   <img
     src="/scope-buck.jpg"
     alt=""
-    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40" />
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+  />
   <div class="relative">
     <p class="text-[13px] font-medium tracking-[0.08em] text-action">THE RANGE</p>
     <h1 class="mt-3 font-display text-[40px] leading-11.5">Gear for the stalk.</h1>
@@ -11,7 +12,9 @@
       <ecomm-button label="Shop the range" [full]="true" />
     </a>
     @if (feature(); as item) {
-      <a [routerLink]="['/product', item.sku]" class="mt-4 block text-lg leading-6.5">{{ item.name }} · {{ item.price }}</a>
+      <a [routerLink]="['/product', item.sku]" class="mt-4 block text-lg leading-6.5"
+        >{{ item.name }} · {{ item.price }}</a
+      >
     }
   </div>
 </section>
@@ -23,8 +26,13 @@
         <a
           routerLink="/shop"
           [queryParams]="{ category: category.name }"
-          class="relative flex min-h-28 flex-col justify-end overflow-hidden border border-line bg-ink px-3 py-4 text-white">
-          <img [src]="category.image" [alt]="" class="absolute inset-0 h-full w-full object-cover opacity-70" />
+          class="relative flex min-h-28 flex-col justify-end overflow-hidden border border-line bg-ink px-3 py-4 text-white"
+        >
+          <img
+            [src]="category.image"
+            [alt]=""
+            class="absolute inset-0 h-full w-full object-cover opacity-70"
+          />
           <div class="relative">
             <p class="text-[13px] leading-4.5 text-white/80">{{ category.short }}</p>
             <p class="text-lg leading-6.5">{{ category.name }}</p>
@@ -46,7 +54,8 @@
             [price]="product.price"
             [sku]="product.sku"
             [image]="product.image"
-            [stock]="product.stock" />
+            [stock]="product.stock"
+          />
         </a>
       </li>
     }

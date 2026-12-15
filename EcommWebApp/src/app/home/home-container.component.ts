@@ -20,7 +20,13 @@ function shouldPlayIntro(): boolean {
 
 @Component({
   selector: 'app-home',
-  imports: [NgClass, BreakpointDirective, HomeDesktopComponent, HomeMobileComponent, ScopeIntroComponent],
+  imports: [
+    NgClass,
+    BreakpointDirective,
+    HomeDesktopComponent,
+    HomeMobileComponent,
+    ScopeIntroComponent,
+  ],
   template: `
     @if (playIntro()) {
       <app-scope-intro (finished)="dismiss()" />

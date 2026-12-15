@@ -1,6 +1,9 @@
 @if (order(); as item) {
   <section class="px-4 py-4">
-    <a routerLink="/account/orders" class="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.08em] text-ink">
+    <a
+      routerLink="/account/orders"
+      class="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.08em] text-ink"
+    >
       <svg viewBox="0 0 16 16" class="h-4 w-4" aria-hidden="true">
         <path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.5" />
       </svg>
@@ -16,14 +19,29 @@
           <li class="flex items-center gap-3">
             <span
               class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-medium"
-              [ngClass]="step.done || step.current ? 'bg-ink text-white' : 'border border-line bg-canvas text-muted'">
-              @if (step.done) { ✓ } @else { {{ $index + 1 }} }
+              [ngClass]="
+                step.done || step.current
+                  ? 'bg-ink text-white'
+                  : 'border border-line bg-canvas text-muted'
+              "
+            >
+              @if (step.done) {
+                ✓
+              } @else {
+                {{ $index + 1 }}
+              }
             </span>
-            <span class="text-[13px] leading-4.5" [ngClass]="step.current || step.done ? 'text-ink' : 'text-muted'">{{ step.label }}</span>
+            <span
+              class="text-[13px] leading-4.5"
+              [ngClass]="step.current || step.done ? 'text-ink' : 'text-muted'"
+              >{{ step.label }}</span
+            >
           </li>
         }
       </ol>
-      <div class="mt-3"><ecomm-status-pill [label]="item.fulfilment" [tone]="item.fulfilmentTone" /></div>
+      <div class="mt-3">
+        <ecomm-status-pill [label]="item.fulfilment" [tone]="item.fulfilmentTone" />
+      </div>
       <p class="mt-2 leading-6">{{ item.fulfilmentNote }}</p>
       @if (item.tracking) {
         <p class="mt-1 leading-6">Tracking {{ item.tracking }}</p>
@@ -58,6 +76,10 @@
 } @else if (ready()) {
   <section class="px-4 py-4">
     <h1 class="font-display text-[40px] leading-11.5">Order not found.</h1>
-    <a routerLink="/account/orders" class="mt-4 inline-block text-[13px] font-medium tracking-[0.08em] uppercase text-ink">Back to orders</a>
+    <a
+      routerLink="/account/orders"
+      class="mt-4 inline-block text-[13px] font-medium tracking-[0.08em] uppercase text-ink"
+      >Back to orders</a
+    >
   </section>
 }

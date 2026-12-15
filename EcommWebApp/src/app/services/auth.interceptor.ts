@@ -27,7 +27,9 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const authForm = isAuthBootstrap(request.url);
   const token = session.getToken();
   const authed =
-    token && !authForm ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : request;
+    token && !authForm
+      ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+      : request;
 
   return next(authed).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -53,9 +55,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
         return refreshInFlight$.pipe(
           switchMap((fresh) => {
             auth.applySession(fresh);
-            return next(
-              request.clone({ setHeaders: { Authorization: `Bearer ${fresh.token}` } }),
-            );
+            return next(request.clone({ setHeaders: { Authorization: `Bearer ${fresh.token}` } }));
           }),
           catchError((refreshError: HttpErrorResponse) => {
             // Sign-in/register may have replaced the refresh token while this refresh was in flight —

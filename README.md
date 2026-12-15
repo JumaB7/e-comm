@@ -49,12 +49,12 @@ SQL Server holds the shop data. Schema changes are EF Core migrations in `EcommW
 | Database | Where it lives | Used by |
 | --- | --- | --- |
 | `EcommLocal` | SQL Server LocalDB on this PC (`MSSQLLocalDB`) | Development |
-| `EcommUat` | Azure SQL on `e-comm-uat` | The `release` branch / App Service `veld-supply` |
+| `EcommUat` | Azure SQL on `e-comm-uat` | The `release` branch / App Service `veld-supply-linux` |
 | `EcommProd` | The production server, when that host exists | The `main` branch |
 
 Each environment has its own connection string. The local string can stay in development settings. The UAT and production strings stay on those servers, not in git. Local development connects only to `EcommLocal`.
 
-UAT site: [https://veld-supply-cpdddtaqf8epdpe0.southafricanorth-01.azurewebsites.net](https://veld-supply-cpdddtaqf8epdpe0.southafricanorth-01.azurewebsites.net).
+UAT site: [https://veld-supply-linux-gea0hgfqewgbc7fx.westus3-01.azurewebsites.net](https://veld-supply-linux-gea0hgfqewgbc7fx.westus3-01.azurewebsites.net).
 
 On that App Service, keep these as **Environment variables** / connection strings (not in git):
 
@@ -93,6 +93,6 @@ Work lands on `develop`. A version ready to try is merged into `release`, which 
 | `staging` | `release` | The UAT and test site. |
 | `production` | `main` | The live shop. |
 
-GitHub accepts a staging deploy only from `release`, and a production deploy only from `main`. UAT deploys to the `veld-supply` App Service when `AZURE_WEBAPP_PUBLISH_PROFILE` is set. Production publishing is still a stub until `PRODUCTION_HOST` is set.
+GitHub accepts a staging deploy only from `release`, and a production deploy only from `main`. UAT deploys to the `veld-supply-linux` App Service, signing in to Azure with OIDC through the `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` secrets. Production deploy is not configured: there is no production host yet, so nothing deploys from `main`.
 
 The repository is private: [JumariBlignaut/e-comm](https://github.com/JumariBlignaut/e-comm).

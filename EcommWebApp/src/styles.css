@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @source "../projects/ecomm-components/src";
 
 /* Sticky shop footer: fill the viewport so shell flex-1 / mt-auto can pin it. */
@@ -27,8 +27,8 @@ app-shop-shell-mobile {
   --color-success: #0e7a32;
   --color-danger: #e10600;
   --color-inverse: #111111;
-  --font-display: "Fraunces", serif;
-  --font-sans: "Source Sans 3", sans-serif;
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Source Sans 3', sans-serif;
   --animate-scope-drift: scope-drift 4.6s ease-in-out both;
   --animate-scope-ring: scope-ring 4.6s cubic-bezier(0.7, 0, 0.2, 1) both;
   --animate-scope-reticle: scope-reticle 4.6s ease both;

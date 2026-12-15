@@ -13,12 +13,20 @@ export class ProductBaseDirective {
   private readonly cart = inject(CartService);
   private readonly toast = inject(ToastService);
   private readonly stockAvailability = inject(StockAvailabilityService);
-  readonly sku = toSignal(inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('sku') ?? '')), {
-    initialValue: '',
-  });
+  readonly sku = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('sku') ?? '')),
+    {
+      initialValue: '',
+    },
+  );
   readonly ready = this.catalog.ready;
   readonly product = computed(() => this.catalog.find(this.sku()));
-  readonly related = computed(() => this.catalog.products().filter((product) => product.sku !== this.sku()).slice(0, 3));
+  readonly related = computed(() =>
+    this.catalog
+      .products()
+      .filter((product) => product.sku !== this.sku())
+      .slice(0, 3),
+  );
   readonly quantity = signal(1);
   readonly remaining = computed(() => {
     const product = this.product();
@@ -59,7 +67,9 @@ export class ProductBaseDirective {
     const added = this.cart.add(product, requested);
     if (added < 1) {
       this.toast.show(
-        product.stock < 1 ? `${product.name} is out of stock.` : `Only ${product.stock} of ${product.name} in stock.`,
+        product.stock < 1
+          ? `${product.name} is out of stock.`
+          : `Only ${product.stock} of ${product.name} in stock.`,
       );
       return;
     }

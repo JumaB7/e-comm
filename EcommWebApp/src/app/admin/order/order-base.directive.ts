@@ -10,9 +10,12 @@ import { CatalogService } from '../../services/catalog.service';
 export class OrderDetailBaseDirective {
   private readonly catalog = inject(CatalogService);
   private readonly destroyRef = inject(DestroyRef);
-  readonly id = toSignal(inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id') ?? '')), {
-    initialValue: '',
-  });
+  readonly id = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id') ?? '')),
+    {
+      initialValue: '',
+    },
+  );
   readonly ready = this.catalog.ordersReady;
   readonly order = computed(() => this.catalog.findOrder(this.id()));
   readonly canPack = computed(() => this.order()?.queue === 'pack');

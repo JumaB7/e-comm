@@ -6,7 +6,13 @@
     </a>
     <div class="text-right">
       <p class="text-[13px] font-medium tracking-[0.08em] text-action">ADMIN</p>
-      <button type="button" class="mt-1 border-0 bg-transparent p-0 text-[13px] leading-4.5 text-white" (click)="signOut()">Sign out</button>
+      <button
+        type="button"
+        class="mt-1 border-0 bg-transparent p-0 text-[13px] leading-4.5 text-white"
+        (click)="signOut()"
+      >
+        Sign out
+      </button>
     </div>
   </header>
   <nav class="grid grid-cols-4 bg-inverse text-center text-[13px]">
@@ -15,7 +21,8 @@
         [routerLink]="link.path"
         routerLinkActive="bg-black"
         class="py-3 text-white"
-        [routerLinkActiveOptions]="{ exact: link.exact }">
+        [routerLinkActiveOptions]="{ exact: link.exact }"
+      >
         {{ link.label }}
       </a>
     }

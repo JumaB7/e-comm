@@ -56,7 +56,9 @@ export class PayBaseDirective {
           return;
         }
         this.cart.clear();
-        void this.router.navigate(['/paid'], { queryParams: { receipt: this.session.getReceipt() ?? '' } });
+        void this.router.navigate(['/paid'], {
+          queryParams: { receipt: this.session.getReceipt() ?? '' },
+        });
       },
       error: (error: Error) => {
         this.paying.set(false);

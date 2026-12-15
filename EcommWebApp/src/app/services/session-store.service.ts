@@ -12,7 +12,12 @@ export class SessionStoreService {
   /** Signed-out users' bags, keyed by email — restored on the next sign-in. */
   private readonly bagsByEmailKey = 'veld-bags-by-email';
   private readonly receiptKey = 'veld-receipt';
-  private readonly legacyProfileKeys = ['veld-name', 'veld-email', 'veld-phone', 'veld-role'] as const;
+  private readonly legacyProfileKeys = [
+    'veld-name',
+    'veld-email',
+    'veld-phone',
+    'veld-role',
+  ] as const;
 
   getToken(): string | null {
     return sessionStorage.getItem(this.tokenKey);

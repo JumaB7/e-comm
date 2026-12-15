@@ -7,7 +7,12 @@
         routerLink="/shop"
         [queryParams]="filter.category ? { category: filter.category } : {}"
         class="rounded-sm px-3 py-2 text-[13px] font-medium tracking-[0.08em]"
-        [ngClass]="category() === filter.category ? 'bg-inverse text-white' : 'border border-line bg-white text-ink'">
+        [ngClass]="
+          category() === filter.category
+            ? 'bg-inverse text-white'
+            : 'border border-line bg-white text-ink'
+        "
+      >
         {{ filter.label }}
       </a>
     }
@@ -25,7 +30,8 @@
               [price]="product.price"
               [sku]="product.sku"
               [image]="product.image"
-              [stock]="product.stock" />
+              [stock]="product.stock"
+            />
           </a>
         </li>
       }

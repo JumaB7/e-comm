@@ -3,7 +3,13 @@ import { toObservable } from '@angular/core/rxjs-interop';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, catchError, finalize, map, of, shareReplay, tap } from 'rxjs';
-import { AuthSession, CheckoutProfile, ProfileUpdate, UpdateProfileRequest, UserData } from '../models/auth.model';
+import {
+  AuthSession,
+  CheckoutProfile,
+  ProfileUpdate,
+  UpdateProfileRequest,
+  UserData,
+} from '../models/auth.model';
 import { apiMessage } from './api-message';
 import { readAuthClaims } from './jwt-claims';
 import { SessionStoreService } from './session-store.service';
@@ -74,7 +80,9 @@ export class AuthService {
           return;
         }
         const extra = result.resetLink ? ` Dev link: ${result.resetLink}` : '';
-        this.notice.set((result.message || 'If that email is on an account, we sent a reset link.') + extra);
+        this.notice.set(
+          (result.message || 'If that email is on an account, we sent a reset link.') + extra,
+        );
       });
   }
 
@@ -146,7 +154,9 @@ export class AuthService {
         this.http.put<ProfileUpdate>('/api/auth/profile', body).pipe(
           tap((result) => {
             this.store(result.session);
-            this.profile$ = of(result.profile).pipe(shareReplay({ bufferSize: 1, refCount: false }));
+            this.profile$ = of(result.profile).pipe(
+              shareReplay({ bufferSize: 1, refCount: false }),
+            );
           }),
           map((result) => result.profile),
           catchError((error: HttpErrorResponse) => {

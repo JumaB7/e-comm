@@ -2,7 +2,13 @@ import { CartQuote, CartValidate } from './cart.model';
 import { OrderSummary } from './order.model';
 import { ShopDefaults } from './shop-defaults.model';
 
-export const emptyCartQuote: CartQuote = { subtotal: '', courier: '', total: '', courierFee: '', lines: [] };
+export const emptyCartQuote: CartQuote = {
+  subtotal: '',
+  courier: '',
+  total: '',
+  courierFee: '',
+  lines: [],
+};
 
 export const emptyCartValidate: CartValidate = {
   ok: false,

@@ -17,10 +17,30 @@ export class OrdersBaseDirective {
   readonly sections = computed<OrderSection[]>(() => {
     const orders = this.catalog.orders();
     const defined = [
-      { queue: 'pack', title: 'To pack', detail: 'Paid orders that still need packing.', always: true },
-      { queue: 'ship', title: 'To ship', detail: 'Packed. Open the order to add a tracking number.', always: true },
-      { queue: 'collect', title: 'To collect', detail: 'Packed and waiting for the customer at the shop.', always: true },
-      { queue: 'delivery', title: 'Out for delivery', detail: 'Shipped. Mark delivered once it arrives.', always: true },
+      {
+        queue: 'pack',
+        title: 'To pack',
+        detail: 'Paid orders that still need packing.',
+        always: true,
+      },
+      {
+        queue: 'ship',
+        title: 'To ship',
+        detail: 'Packed. Open the order to add a tracking number.',
+        always: true,
+      },
+      {
+        queue: 'collect',
+        title: 'To collect',
+        detail: 'Packed and waiting for the customer at the shop.',
+        always: true,
+      },
+      {
+        queue: 'delivery',
+        title: 'Out for delivery',
+        detail: 'Shipped. Mark delivered once it arrives.',
+        always: true,
+      },
       { queue: 'waiting', title: 'Awaiting payment', detail: 'Not paid yet.', always: false },
       { queue: 'done', title: 'Completed', detail: 'Delivered or collected.', always: false },
     ];
@@ -28,7 +48,12 @@ export class OrdersBaseDirective {
     for (const section of defined) {
       const rows = orders.filter((order) => (order.queue || 'waiting') === section.queue);
       if (section.always || rows.length > 0) {
-        sections.push({ queue: section.queue, title: section.title, detail: section.detail, orders: rows });
+        sections.push({
+          queue: section.queue,
+          title: section.title,
+          detail: section.detail,
+          orders: rows,
+        });
       }
     }
     return sections;

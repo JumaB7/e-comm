@@ -75,9 +75,7 @@ export const helpPages: Record<HelpPageSlug, HelpPage> = {
       },
       {
         heading: 'Hours',
-        body: [
-          'Monday to Friday, 08:00–17:00 SAST. We aim to reply within one working day.',
-        ],
+        body: ['Monday to Friday, 08:00–17:00 SAST. We aim to reply within one working day.'],
       },
       {
         heading: 'Payment',

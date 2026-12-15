@@ -11,13 +11,16 @@
           [routerLink]="link.path"
           routerLinkActive="bg-black"
           class="rounded-sm px-3 py-2.5 text-base text-white"
-          [routerLinkActiveOptions]="{ exact: link.exact }">
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+        >
           {{ link.label }}
         </a>
       }
     </nav>
     <div class="flex-1"></div>
-    <button type="button" class="text-left text-[13px] leading-4.5" (click)="signOut()">Sign out</button>
+    <button type="button" class="text-left text-[13px] leading-4.5" (click)="signOut()">
+      Sign out
+    </button>
   </aside>
   <main class="min-w-0 flex-1 p-9">
     <router-outlet />

@@ -21,9 +21,7 @@ export class ShopShellBaseDirective {
     return [
       { label: 'Home', path: '/' },
       { label: 'Shop', path: '/shop' },
-      signedIn
-        ? { label: 'Account', path: '/account' }
-        : { label: 'Account', path: '/sign-in' },
+      signedIn ? { label: 'Account', path: '/account' } : { label: 'Account', path: '/sign-in' },
       ...(signedIn ? [{ label: 'Orders', path: '/account/orders' }] : []),
     ];
   });

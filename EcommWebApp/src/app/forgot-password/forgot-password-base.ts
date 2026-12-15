@@ -9,7 +9,10 @@ export class ForgotPasswordBase {
   readonly notice = this.auth.notice;
   readonly busy = this.auth.busy;
   readonly form = new FormGroup({
-    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
   });
 
   constructor() {

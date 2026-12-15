@@ -1,7 +1,13 @@
 import { Directive, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
-import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, of, switchMap } from 'rxjs';
 import { Product } from '../../models/product.model';
@@ -52,11 +58,20 @@ export class AdminProductsBaseDirective {
   private readonly editSku = signal('');
   readonly form = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    sku: new FormControl(skuPrefixes['Optics'], { nonNullable: true, validators: [Validators.required, completeSku] }),
+    sku: new FormControl(skuPrefixes['Optics'], {
+      nonNullable: true,
+      validators: [Validators.required, completeSku],
+    }),
     originalSku: new FormControl('', { nonNullable: true }),
     category: new FormControl('Optics', { nonNullable: true, validators: [Validators.required] }),
-    price: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^\d+$/), Validators.min(1)] }),
-    stock: new FormControl('1', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^\d+$/)] }),
+    price: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/^\d+$/), Validators.min(1)],
+    }),
+    stock: new FormControl('1', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/^\d+$/)],
+    }),
     magnification: new FormControl('', { nonNullable: true }),
     weight: new FormControl('', { nonNullable: true }),
     waterproof: new FormControl(false, { nonNullable: true }),
@@ -127,7 +142,11 @@ export class AdminProductsBaseDirective {
     this.menuSku.set('');
     this.editSku.set(product.sku);
     this.fill(product);
-    void this.router.navigate([], { queryParams: { edit: product.sku }, queryParamsHandling: 'merge', replaceUrl: true });
+    void this.router.navigate([], {
+      queryParams: { edit: product.sku },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   deleteProduct(sku: string): void {
@@ -165,23 +184,27 @@ export class AdminProductsBaseDirective {
       specs: this.specs(value),
     };
     const editing = this.editingSku();
-    const request = editing ? this.catalog.updateProduct(editing, payload) : this.catalog.addProduct(payload);
-    request.pipe(
-      switchMap((saved) => {
-        const file = this.imageFile();
-        return file ? this.catalog.uploadProductImage(saved.sku, file) : of(saved);
-      }),
-      catchError((error: HttpErrorResponse) => {
-        this.saveError.set(apiMessage(error));
-        return of(undefined);
-      }),
-      takeUntilDestroyed(this.destroyRef),
-    ).subscribe((saved) => {
-      if (!saved) {
-        return;
-      }
-      this.finish();
-    });
+    const request = editing
+      ? this.catalog.updateProduct(editing, payload)
+      : this.catalog.addProduct(payload);
+    request
+      .pipe(
+        switchMap((saved) => {
+          const file = this.imageFile();
+          return file ? this.catalog.uploadProductImage(saved.sku, file) : of(saved);
+        }),
+        catchError((error: HttpErrorResponse) => {
+          this.saveError.set(apiMessage(error));
+          return of(undefined);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((saved) => {
+        if (!saved) {
+          return;
+        }
+        this.finish();
+      });
   }
 
   private fill(product: Product): void {
@@ -262,7 +285,11 @@ export class AdminProductsBaseDirective {
 
   private clearEditQuery(): void {
     this.editSku.set('');
-    void this.router.navigate([], { queryParams: { edit: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    void this.router.navigate([], {
+      queryParams: { edit: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   private applyPrefix(category: string): void {
@@ -270,11 +297,15 @@ export class AdminProductsBaseDirective {
     this.skuPrefix.set(prefix);
     const current = this.form.controls.sku.value;
     const previous = Object.values(skuPrefixes).find((item) => current.startsWith(item));
-    const rest = previous ? current.slice(previous.length) : current.replace(/^VS-[A-Za-z0-9]+-/, '');
+    const rest = previous
+      ? current.slice(previous.length)
+      : current.replace(/^VS-[A-Za-z0-9]+-/, '');
     this.form.controls.sku.setValue(prefix + rest);
   }
 
-  private specs(value: ReturnType<AdminProductsBaseDirective['form']['getRawValue']>): { label: string; value: string }[] {
+  private specs(
+    value: ReturnType<AdminProductsBaseDirective['form']['getRawValue']>,
+  ): { label: string; value: string }[] {
     const rows: { label: string; value: string }[] = [];
     const add = (label: string, text: string) => {
       const trimmed = text.trim();

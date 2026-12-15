@@ -3,13 +3,19 @@
     <p class="text-[13px] font-medium tracking-[0.08em] text-muted">
       <a routerLink="/shop" class="uppercase">Shop</a>
       /
-      <a routerLink="/shop" [queryParams]="{ category: item.category }" class="uppercase">{{ item.category }}</a>
+      <a routerLink="/shop" [queryParams]="{ category: item.category }" class="uppercase">{{
+        item.category
+      }}</a>
       /
       <span class="uppercase">{{ item.name }}</span>
     </p>
     <div class="mt-8 grid grid-cols-[minmax(0,1.6fr)_460px] gap-12">
       <div class="relative h-160 overflow-hidden bg-canvas">
-        <img [src]="item.image || '/api/product-images/' + item.sku + '.jpg'" [alt]="item.name" class="h-full w-full object-cover" />
+        <img
+          [src]="item.image || '/api/product-images/' + item.sku + '.jpg'"
+          [alt]="item.name"
+          class="h-full w-full object-cover"
+        />
       </div>
       <div>
         <p class="text-[13px] font-medium tracking-[0.08em] uppercase">{{ item.category }}</p>
@@ -26,15 +32,32 @@
         <p class="mt-4 max-w-115 text-base leading-6">{{ item.blurb }}</p>
         <div class="mt-6 flex items-center gap-3">
           <div class="flex h-13 items-center border border-ink" [class.opacity-40]="outOfStock()">
-            <button type="button" class="px-4 text-lg" (click)="decrease()" [disabled]="outOfStock()" aria-label="Fewer">−</button>
+            <button
+              type="button"
+              class="px-4 text-lg"
+              (click)="decrease()"
+              [disabled]="outOfStock()"
+              aria-label="Fewer"
+            >
+              −
+            </button>
             <span class="min-w-6 text-center text-lg">{{ quantity() }}</span>
-            <button type="button" class="px-4 text-lg" (click)="increase()" [disabled]="outOfStock()" aria-label="More">+</button>
+            <button
+              type="button"
+              class="px-4 text-lg"
+              (click)="increase()"
+              [disabled]="outOfStock()"
+              aria-label="More"
+            >
+              +
+            </button>
           </div>
           <button
             type="button"
             class="border-0 bg-transparent p-0 disabled:opacity-50"
             (click)="addToBag()"
-            [disabled]="outOfStock()">
+            [disabled]="outOfStock()"
+          >
             <ecomm-button [label]="addLabel()" />
           </button>
         </div>
@@ -69,7 +92,8 @@
                 [price]="product.price"
                 [sku]="product.sku"
                 [image]="product.image"
-                [stock]="product.stock" />
+                [stock]="product.stock"
+              />
             </a>
           </li>
         }
@@ -86,7 +110,9 @@
       <li>If you had a bookmark or email link, it may be out of date.</li>
     </ol>
     <div class="mt-10 flex flex-wrap items-center gap-6">
-      <a routerLink="/shop" class="inline-block border-0 bg-transparent p-0"><ecomm-button label="Browse the shop" /></a>
+      <a routerLink="/shop" class="inline-block border-0 bg-transparent p-0"
+        ><ecomm-button label="Browse the shop"
+      /></a>
       <a routerLink="/" class="text-base leading-6">Back to home</a>
     </div>
   }

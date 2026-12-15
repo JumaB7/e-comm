@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ButtonComponent, ProductCardDesktopComponent, StatusPillComponent } from 'ecomm-components';
+import {
+  ButtonComponent,
+  ProductCardDesktopComponent,
+  StatusPillComponent,
+} from 'ecomm-components';
 import { ProductBaseDirective } from './product-base.directive';
 
 @Component({

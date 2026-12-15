@@ -2,9 +2,19 @@
   <div class="flex items-center justify-between gap-3">
     <h1 class="font-display text-[40px] leading-11.5">Products</h1>
     @if (adding()) {
-      <button type="button" class="flex h-10 w-10 items-center justify-center border border-line bg-white text-ink" aria-label="Close" (click)="toggleAdd()">
+      <button
+        type="button"
+        class="flex h-10 w-10 items-center justify-center border border-line bg-white text-ink"
+        aria-label="Close"
+        (click)="toggleAdd()"
+      >
         <svg viewBox="0 0 16 16" class="h-4 w-4" aria-hidden="true">
-          <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path
+            d="M3.5 3.5l9 9M12.5 3.5l-9 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
         </svg>
       </button>
     } @else {
@@ -16,73 +26,133 @@
   <p class="mt-2 text-[13px] leading-4.5 text-muted">SKU matches the till later.</p>
   @if (adding()) {
     <form class="mt-4 grid gap-3 border border-line bg-white p-3" [formGroup]="form">
-      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">NAME
-        <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="name" />
+      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+        >NAME
+        <input
+          class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+          formControlName="name"
+        />
         @if (form.controls.name.invalid && (form.controls.name.touched || submitted())) {
           <span class="font-normal tracking-normal text-danger">Enter a name.</span>
         }
       </label>
-      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">SKU
-        <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="sku" />
+      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+        >SKU
+        <input
+          class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+          formControlName="sku"
+        />
         @if (form.controls.sku.invalid && (form.controls.sku.touched || submitted())) {
           <span class="font-normal tracking-normal text-danger">
-            @if (form.controls.sku.errors?.['prefix']) { The SKU has to start with {{ skuPrefix() }}. } @else { Add the code after {{ skuPrefix() }}. }
+            @if (form.controls.sku.errors?.['prefix']) {
+              The SKU has to start with {{ skuPrefix() }}.
+            } @else {
+              Add the code after {{ skuPrefix() }}.
+            }
           </span>
         }
       </label>
-      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">CATEGORY
-        <select class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="category">
+      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+        >CATEGORY
+        <select
+          class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+          formControlName="category"
+        >
           @for (category of categories; track category) {
             <option [value]="category">{{ category }}</option>
           }
         </select>
       </label>
       @if (category() === 'Optics') {
-        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">MAGNIFICATION
-          <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="magnification" placeholder="10×42" />
+        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+          >MAGNIFICATION
+          <input
+            class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+            formControlName="magnification"
+            placeholder="10×42"
+          />
         </label>
-        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">WEIGHT
-          <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="weight" placeholder="680 g" />
+        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+          >WEIGHT
+          <input
+            class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+            formControlName="weight"
+            placeholder="680 g"
+          />
         </label>
         <label class="flex items-center gap-2 text-base font-normal tracking-normal text-ink">
           <input type="checkbox" formControlName="waterproof" />
           Waterproof
         </label>
       } @else if (category() === 'Apparel') {
-        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">SIZE
-          <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="size" placeholder="M" />
+        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+          >SIZE
+          <input
+            class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+            formControlName="size"
+            placeholder="M"
+          />
         </label>
       } @else if (category() === 'Knives') {
-        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">BLADE
-          <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="blade" placeholder="Fixed" />
+        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+          >BLADE
+          <input
+            class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+            formControlName="blade"
+            placeholder="Fixed"
+          />
         </label>
       } @else if (category() === 'Packs') {
-        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">VOLUME
-          <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="volume" placeholder="28 L" />
+        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+          >VOLUME
+          <input
+            class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+            formControlName="volume"
+            placeholder="28 L"
+          />
         </label>
       } @else if (category() === 'Camp') {
-        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">POWER
-          <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="power" placeholder="Rechargeable" />
+        <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+          >POWER
+          <input
+            class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+            formControlName="power"
+            placeholder="Rechargeable"
+          />
         </label>
       }
-      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">PRICE
-        <input class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink" formControlName="price" />
+      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+        >PRICE
+        <input
+          class="h-12.5 rounded-sm border border-line bg-white px-3 text-base font-normal tracking-normal text-ink"
+          formControlName="price"
+        />
         @if (form.controls.price.invalid && (form.controls.price.touched || submitted())) {
           <span class="font-normal tracking-normal text-danger">
-            @if (form.controls.price.errors?.['required']) { Enter a price. } @else if (form.controls.price.errors?.['min']) { Use at least R 1. } @else { Use a whole rand amount. }
+            @if (form.controls.price.errors?.['required']) {
+              Enter a price.
+            } @else if (form.controls.price.errors?.['min']) {
+              Use at least R 1.
+            } @else {
+              Use a whole rand amount.
+            }
           </span>
         }
       </label>
-      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted">IMAGE
+      <label class="grid gap-1.5 text-[13px] font-medium tracking-[0.08em] text-muted"
+        >IMAGE
         <input
           class="block w-full text-base font-normal tracking-normal text-ink file:mr-3 file:border file:border-line file:bg-canvas file:px-3 file:py-2"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          (change)="onImage($event)" />
+          (change)="onImage($event)"
+        />
         @if (imageError()) {
           <span class="font-normal tracking-normal text-danger">{{ imageError() }}</span>
         } @else {
-          <span class="font-normal tracking-normal text-muted">JPG, PNG, or WebP · under 2.5 MB</span>
+          <span class="font-normal tracking-normal text-muted"
+            >JPG, PNG, or WebP · under 2.5 MB</span
+          >
         }
       </label>
       @if (imagePreview()) {
@@ -97,11 +167,19 @@
     </form>
   }
   @if (menuSku()) {
-    <button type="button" class="fixed inset-0 z-10 cursor-default border-0 bg-transparent p-0" aria-label="Close menu" (click)="closeMenu()"></button>
+    <button
+      type="button"
+      class="fixed inset-0 z-10 cursor-default border-0 bg-transparent p-0"
+      aria-label="Close menu"
+      (click)="closeMenu()"
+    ></button>
   }
   <ul class="mt-4 grid gap-3">
     @for (product of products(); track product.sku) {
-      <li class="relative border border-line bg-white p-3" [ngClass]="{ 'z-20': menuSku() === product.sku }">
+      <li
+        class="relative border border-line bg-white p-3"
+        [ngClass]="{ 'z-20': menuSku() === product.sku }"
+      >
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="text-lg leading-6.5">{{ product.name }}</p>
@@ -113,7 +191,8 @@
               class="flex h-8 w-8 items-center justify-center border-0 bg-transparent p-0 text-ink"
               aria-label="Actions"
               [attr.aria-expanded]="menuSku() === product.sku"
-              (click)="toggleMenu(product.sku)">
+              (click)="toggleMenu(product.sku)"
+            >
               <svg viewBox="0 0 16 16" class="h-4 w-4" aria-hidden="true">
                 <circle cx="8" cy="3" r="1.3" fill="currentColor" />
                 <circle cx="8" cy="8" r="1.3" fill="currentColor" />
@@ -122,8 +201,20 @@
             </button>
             @if (menuSku() === product.sku) {
               <div class="absolute right-0 top-8 z-20 min-w-32 border border-line bg-white">
-                <button type="button" class="block w-full border-0 bg-transparent px-4 py-2.5 text-left text-base text-ink hover:bg-canvas" (click)="editProduct(product)">Edit</button>
-                <button type="button" class="block w-full border-0 bg-transparent px-4 py-2.5 text-left text-base text-ink hover:bg-canvas" (click)="deleteProduct(product.sku)">Delete</button>
+                <button
+                  type="button"
+                  class="block w-full border-0 bg-transparent px-4 py-2.5 text-left text-base text-ink hover:bg-canvas"
+                  (click)="editProduct(product)"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="block w-full border-0 bg-transparent px-4 py-2.5 text-left text-base text-ink hover:bg-canvas"
+                  (click)="deleteProduct(product.sku)"
+                >
+                  Delete
+                </button>
               </div>
             }
           </span>

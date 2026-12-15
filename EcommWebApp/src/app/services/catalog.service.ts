@@ -1,6 +1,16 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, Subscription, catchError, finalize, of, shareReplay, switchMap, tap, throwError } from 'rxjs';
+import {
+  Observable,
+  Subscription,
+  catchError,
+  finalize,
+  of,
+  shareReplay,
+  switchMap,
+  tap,
+  throwError,
+} from 'rxjs';
 import { CATALOG_TTL_MS } from '../constants/catalog.constants';
 import { CheckoutDetails } from '../models/cart.model';
 import { emptyOrderSummary } from '../models/constants';
@@ -71,13 +81,21 @@ export class CatalogService {
 
   loadAdmin(): void {
     this.spinner
-      .pending(this.http.get<ShopOrder[]>('/api/admin/orders').pipe(catchError(() => of([] as ShopOrder[]))))
+      .pending(
+        this.http
+          .get<ShopOrder[]>('/api/admin/orders')
+          .pipe(catchError(() => of([] as ShopOrder[]))),
+      )
       .subscribe((orders) => {
         this.orders.set(orders);
         this.ordersReady.set(true);
       });
     this.spinner
-      .pending(this.http.get<OrderSummary>('/api/admin/orders/summary').pipe(catchError(() => of(emptyOrderSummary))))
+      .pending(
+        this.http
+          .get<OrderSummary>('/api/admin/orders/summary')
+          .pipe(catchError(() => of(emptyOrderSummary))),
+      )
       .subscribe((summary) => this.summary.set(summary));
     this.spinner
       .pending(this.http.get<SalesReport>('/api/admin/sales').pipe(catchError(() => of(null))))
@@ -115,43 +133,57 @@ export class CatalogService {
       return new Subscription();
     }
     return this.spinner
-      .pending(this.http.post<Product>('/api/admin/stock', { name, quantity, direction }).pipe(catchError(() => of(undefined))))
+      .pending(
+        this.http
+          .post<Product>('/api/admin/stock', { name, quantity, direction })
+          .pipe(catchError(() => of(undefined))),
+      )
       .subscribe((product) => {
         if (!product) {
           return;
         }
-        this.products.update((products) => products.map((item) => (item.sku === product.sku ? product : item)));
+        this.products.update((products) =>
+          products.map((item) => (item.sku === product.sku ? product : item)),
+        );
         this.markLocalCatalogFresh();
         this.loadAdmin();
       });
   }
 
   removeProduct(sku: string): void {
-    this.spinner.pending(this.http.delete(`/api/admin/products/${sku}`), { immediate: true }).subscribe({
-      next: () => {
-        this.products.update((products) => products.filter((product) => product.sku !== sku));
-        this.markLocalCatalogFresh();
-      },
-    });
+    this.spinner
+      .pending(this.http.delete(`/api/admin/products/${sku}`), { immediate: true })
+      .subscribe({
+        next: () => {
+          this.products.update((products) => products.filter((product) => product.sku !== sku));
+          this.markLocalCatalogFresh();
+        },
+      });
   }
 
   addProduct(product: ProductWrite): Observable<Product> {
-    return this.spinner.pending(this.http.post<Product>('/api/admin/products', product), { immediate: true }).pipe(
-      tap((saved) => {
-        if (!this.find(saved.sku)) {
-          this.products.update((products) => [...products, saved]);
-          this.markLocalCatalogFresh();
-        }
-      }),
-    );
+    return this.spinner
+      .pending(this.http.post<Product>('/api/admin/products', product), { immediate: true })
+      .pipe(
+        tap((saved) => {
+          if (!this.find(saved.sku)) {
+            this.products.update((products) => [...products, saved]);
+            this.markLocalCatalogFresh();
+          }
+        }),
+      );
   }
 
   updateProduct(sku: string, product: ProductWrite): Observable<Product> {
     return this.spinner
-      .pending(this.http.put<Product>(`/api/admin/products/${encodeURIComponent(sku)}`, product), { immediate: true })
+      .pending(this.http.put<Product>(`/api/admin/products/${encodeURIComponent(sku)}`, product), {
+        immediate: true,
+      })
       .pipe(
         tap((saved) => {
-          this.products.update((products) => products.map((item) => (item.sku === sku ? saved : item)));
+          this.products.update((products) =>
+            products.map((item) => (item.sku === sku ? saved : item)),
+          );
           this.markLocalCatalogFresh();
         }),
       );
@@ -161,12 +193,17 @@ export class CatalogService {
     const body = new FormData();
     body.append('file', file);
     return this.spinner
-      .pending(this.http.post<Product>(`/api/admin/products/${encodeURIComponent(sku)}/image`, body), {
-        immediate: true,
-      })
+      .pending(
+        this.http.post<Product>(`/api/admin/products/${encodeURIComponent(sku)}/image`, body),
+        {
+          immediate: true,
+        },
+      )
       .pipe(
         tap((saved) => {
-          this.products.update((products) => products.map((item) => (item.sku === saved.sku ? saved : item)));
+          this.products.update((products) =>
+            products.map((item) => (item.sku === saved.sku ? saved : item)),
+          );
           this.markLocalCatalogFresh();
         }),
       );
@@ -174,9 +211,14 @@ export class CatalogService {
 
   markPacked(id: string): void {
     this.spinner
-      .pending(this.http.post<ShopOrder>(`/api/admin/orders/${id}/pack`, {}).pipe(catchError(() => of(undefined))), {
-        immediate: true,
-      })
+      .pending(
+        this.http
+          .post<ShopOrder>(`/api/admin/orders/${id}/pack`, {})
+          .pipe(catchError(() => of(undefined))),
+        {
+          immediate: true,
+        },
+      )
       .subscribe((order) => {
         if (!order) {
           return;
@@ -187,17 +229,23 @@ export class CatalogService {
 
   ship(id: string, tracking: string): Observable<ShopOrder> {
     return this.spinner
-      .pending(this.http.post<ShopOrder>(`/api/admin/orders/${encodeURIComponent(id)}/ship`, { tracking }), {
-        immediate: true,
-      })
+      .pending(
+        this.http.post<ShopOrder>(`/api/admin/orders/${encodeURIComponent(id)}/ship`, { tracking }),
+        {
+          immediate: true,
+        },
+      )
       .pipe(tap((order) => this.replaceOrder(order)));
   }
 
   complete(id: string): Observable<ShopOrder> {
     return this.spinner
-      .pending(this.http.post<ShopOrder>(`/api/admin/orders/${encodeURIComponent(id)}/complete`, {}), {
-        immediate: true,
-      })
+      .pending(
+        this.http.post<ShopOrder>(`/api/admin/orders/${encodeURIComponent(id)}/complete`, {}),
+        {
+          immediate: true,
+        },
+      )
       .pipe(tap((order) => this.replaceOrder(order)));
   }
 
@@ -222,7 +270,9 @@ export class CatalogService {
   loadReceipt(key: string): void {
     this.receiptReady.set(false);
     this.spinner
-      .pending(this.http.get<ShopOrder>(`/api/orders/receipt/${key}`).pipe(catchError(() => of(null))))
+      .pending(
+        this.http.get<ShopOrder>(`/api/orders/receipt/${key}`).pipe(catchError(() => of(null))),
+      )
       .subscribe((order) => {
         this.receipt.set(order);
         this.receiptReady.set(true);
@@ -232,7 +282,11 @@ export class CatalogService {
   loadMyOrders(): void {
     this.myOrdersReady.set(false);
     this.spinner
-      .pending(this.http.get<ShopOrder[]>('/api/orders/mine').pipe(catchError(() => of([] as ShopOrder[]))))
+      .pending(
+        this.http
+          .get<ShopOrder[]>('/api/orders/mine')
+          .pipe(catchError(() => of([] as ShopOrder[]))),
+      )
       .subscribe((orders) => {
         this.myOrders.set(orders);
         this.myOrdersReady.set(true);
@@ -244,7 +298,9 @@ export class CatalogService {
     this.myOrder.set(null);
     this.spinner
       .pending(
-        this.http.get<ShopOrder>(`/api/orders/mine/${encodeURIComponent(number)}`).pipe(catchError(() => of(null))),
+        this.http
+          .get<ShopOrder>(`/api/orders/mine/${encodeURIComponent(number)}`)
+          .pipe(catchError(() => of(null))),
       )
       .subscribe((order) => {
         this.myOrder.set(order);

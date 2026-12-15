@@ -40,7 +40,9 @@ export class CheckoutBaseDirective {
   readonly form: CheckoutForm = checkoutForm();
   private readonly qtyEdits = signal<Record<string, number>>({});
   readonly invalidFields = signal<string[]>([]);
-  readonly showValidationSummary = computed(() => this.submitted() && this.invalidFields().length > 0);
+  readonly showValidationSummary = computed(
+    () => this.submitted() && this.invalidFields().length > 0,
+  );
   readonly availability = signal<CartValidate | null>(null);
   readonly availabilityMessages = computed(() => this.availability()?.messages ?? []);
   readonly availabilityNeedsAction = computed(() => {
@@ -236,7 +238,9 @@ export class CheckoutBaseDirective {
   }
 
   private isAvailabilityStale(): boolean {
-    return this.availabilityCheckedAt === 0 || Date.now() - this.availabilityCheckedAt >= CATALOG_TTL_MS;
+    return (
+      this.availabilityCheckedAt === 0 || Date.now() - this.availabilityCheckedAt >= CATALOG_TTL_MS
+    );
   }
 
   private refreshInvalidFields(): void {
@@ -250,7 +254,10 @@ export class CheckoutBaseDirective {
   }
 
   /** Sync cart → form for pristine controls only (incl. clearing when prefill is turned off). */
-  private fill(control: CheckoutForm['controls'][keyof CheckoutForm['controls']], value: string): void {
+  private fill(
+    control: CheckoutForm['controls'][keyof CheckoutForm['controls']],
+    value: string,
+  ): void {
     if (control.dirty || control.value === value) {
       return;
     }

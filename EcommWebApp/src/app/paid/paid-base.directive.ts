@@ -18,7 +18,9 @@ export class PaidBaseDirective {
 
   constructor() {
     const key =
-      inject(ActivatedRoute).snapshot.queryParamMap.get('receipt') ?? inject(SessionStoreService).getReceipt() ?? '';
+      inject(ActivatedRoute).snapshot.queryParamMap.get('receipt') ??
+      inject(SessionStoreService).getReceipt() ??
+      '';
     if (key) {
       this.catalog.loadReceipt(key);
       return;

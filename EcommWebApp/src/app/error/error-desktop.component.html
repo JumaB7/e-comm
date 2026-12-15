@@ -2,7 +2,9 @@
   @if (page().code) {
     <p class="text-[13px] font-medium tracking-[0.08em] text-muted">ERROR {{ page().code }}</p>
   }
-  <h1 [ngClass]="page().code ? 'mt-3' : ''" class="max-w-xl font-display text-[40px] leading-11.5">{{ page().title }}</h1>
+  <h1 [ngClass]="page().code ? 'mt-3' : ''" class="max-w-xl font-display text-[40px] leading-11.5">
+    {{ page().title }}
+  </h1>
   <p class="mt-4 max-w-xl text-base leading-6 text-muted">{{ page().why }}</p>
 
   <div class="mt-10 max-w-180">
@@ -12,7 +14,11 @@
         <li>
           {{ step.text }}
           @if (step.linkLabel && step.linkPath) {
-            <a [routerLink]="step.linkPath" class="text-action hover:underline hover:underline-offset-2">{{ step.linkLabel }}</a>{{ step.textAfter ?? '' }}
+            <a
+              [routerLink]="step.linkPath"
+              class="text-action hover:underline hover:underline-offset-2"
+              >{{ step.linkLabel }}</a
+            >{{ step.textAfter ?? '' }}
           }
         </li>
       }

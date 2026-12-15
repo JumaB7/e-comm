@@ -34,7 +34,9 @@ export class SalesBaseDirective {
       mark: change.flat ? '' : change.up ? '+' : '−',
     };
   });
-  readonly blocks = computed(() => Array.from({ length: 10 }, (_, index) => index < (this.report()?.repeatFilled ?? 0)));
+  readonly blocks = computed(() =>
+    Array.from({ length: 10 }, (_, index) => index < (this.report()?.repeatFilled ?? 0)),
+  );
   readonly newCustomers = computed(() => this.report()?.newCustomers ?? 0);
   readonly returningCustomers = computed(() => this.report()?.returningCustomers ?? 0);
   readonly refundRate = computed(() => this.report()?.refundRate ?? '0%');

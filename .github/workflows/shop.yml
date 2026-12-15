@@ -26,6 +26,11 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Check API formatting
+        run: |
+          dotnet format EcommWebApi/EcommWebApi.csproj --verify-no-changes
+          dotnet format EcommWebApi.Tests/EcommWebApi.Tests.csproj --verify-no-changes
+
       - name: Test the API
         run: dotnet test EcommWebApi.Tests/EcommWebApi.Tests.csproj --configuration Release
 
@@ -47,6 +52,14 @@ jobs:
       - name: Install frontend dependencies
         working-directory: EcommWebApp
         run: pnpm install --frozen-lockfile
+
+      - name: Check shop formatting
+        working-directory: EcommWebApp
+        run: pnpm exec prettier --check .
+
+      - name: Test the shop
+        working-directory: EcommWebApp
+        run: pnpm test --watch=false
 
       - name: Build the shop
         working-directory: EcommWebApp
@@ -102,18 +115,19 @@ jobs:
           app-name: veld-supply-linux
           package: api
 
+  # Not configured: there is no production host yet, so nothing deploys to production.
+  # When one exists, add `environment: production` back and replace the stub step
+  # with azure/webapps-deploy (as in deploy-staging).
   deploy-production:
-    name: Deploy production
+    name: Deploy production (not configured)
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PRODUCTION_HOST != ''
     runs-on: ubuntu-latest
-    environment: production
     steps:
       - name: Download the build
         uses: actions/download-artifact@v4
 
-      # TODO: replace stub with azure/webapps-deploy (or equivalent) once PRODUCTION_HOST + publish profile exist.
-      - name: Publish to production
+      - name: Publish to production (not configured)
         env:
           PRODUCTION_HOST: ${{ vars.PRODUCTION_HOST }}
         run: |

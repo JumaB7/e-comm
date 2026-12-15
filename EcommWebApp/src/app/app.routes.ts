@@ -49,8 +49,16 @@ export const routes: Routes = [
       { path: 'product/:sku', component: ProductContainerComponent },
       { path: 'checkout', component: CheckoutContainerComponent },
       { path: 'account', component: AccountProfileContainerComponent, canActivate: [authGuard] },
-      { path: 'account/orders', component: AccountOrdersContainerComponent, canActivate: [authGuard] },
-      { path: 'account/orders/:id', component: AccountOrderContainerComponent, canActivate: [authGuard] },
+      {
+        path: 'account/orders',
+        component: AccountOrdersContainerComponent,
+        canActivate: [authGuard],
+      },
+      {
+        path: 'account/orders/:id',
+        component: AccountOrderContainerComponent,
+        canActivate: [authGuard],
+      },
       { path: 'sign-in', component: SignInContainerComponent },
       { path: 'forgot-password', component: ForgotPasswordContainerComponent },
       { path: 'reset-password', component: ResetPasswordContainerComponent },

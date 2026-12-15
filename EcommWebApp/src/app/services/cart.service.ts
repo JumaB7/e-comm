@@ -26,7 +26,8 @@ function parseBagRaw(raw: string | null): CartLine[] | null {
   }
 }
 
-type ContactField = 'email' | 'phone' | 'fullName' | 'street' | 'suburb' | 'city' | 'province' | 'postalCode';
+type ContactField =
+  'email' | 'phone' | 'fullName' | 'street' | 'suburb' | 'city' | 'province' | 'postalCode';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
@@ -72,7 +73,9 @@ export class CartService {
         if (body.lines.length === 0) {
           return of(emptyCartQuote);
         }
-        return this.http.post<CartQuote>('/api/cart/quote', body).pipe(catchError(() => of(emptyCartQuote)));
+        return this.http
+          .post<CartQuote>('/api/cart/quote', body)
+          .pipe(catchError(() => of(emptyCartQuote)));
       }),
     ),
     { initialValue: emptyCartQuote },
@@ -237,7 +240,11 @@ export class CartService {
 
   /** Live availability and prices. Does not reserve stock. */
   validateBag(): Observable<CartValidate> {
-    const lines = this.lines().map((line) => ({ sku: line.sku, qty: line.qty, detail: line.detail }));
+    const lines = this.lines().map((line) => ({
+      sku: line.sku,
+      qty: line.qty,
+      detail: line.detail,
+    }));
     if (lines.length === 0) {
       return of(emptyCartValidate);
     }
@@ -252,7 +259,9 @@ export class CartService {
         catchError(() =>
           of({
             ...emptyCartValidate,
-            messages: ['Could not check stock right now. Your bag was not changed — try again in a moment.'],
+            messages: [
+              'Could not check stock right now. Your bag was not changed — try again in a moment.',
+            ],
           }),
         ),
       );

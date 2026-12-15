@@ -14,9 +14,12 @@ interface ProgressStep {
 @Directive()
 export class AccountOrderBaseDirective {
   private readonly catalog = inject(CatalogService);
-  readonly id = toSignal(inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id') ?? '')), {
-    initialValue: '',
-  });
+  readonly id = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id') ?? '')),
+    {
+      initialValue: '',
+    },
+  );
   readonly order = this.catalog.myOrder;
   readonly ready = this.catalog.myOrderReady;
   readonly steps = computed(() => progressSteps(this.order()));
@@ -42,12 +45,17 @@ function progressSteps(order: ShopOrder | null): ProgressStep[] {
     ? ['Paid', 'Packed', 'Ready to collect', 'Collected']
     : ['Paid', 'Packed', 'Shipped', 'Delivered'];
   const active =
-    order.queue === 'waiting' ? 0 :
-    order.queue === 'pack' ? 1 :
-    order.queue === 'ship' || order.queue === 'collect' ? 2 :
-    order.queue === 'delivery' ? 3 :
-    order.queue === 'done' ? 4 :
-    0;
+    order.queue === 'waiting'
+      ? 0
+      : order.queue === 'pack'
+        ? 1
+        : order.queue === 'ship' || order.queue === 'collect'
+          ? 2
+          : order.queue === 'delivery'
+            ? 3
+            : order.queue === 'done'
+              ? 4
+              : 0;
   return labels.map((label, step) => ({
     label,
     done: active > step,

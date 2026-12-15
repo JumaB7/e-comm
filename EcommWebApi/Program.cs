@@ -8,6 +8,7 @@ using EcommWebApi.Services.Cart;
 using EcommWebApi.Services.Email;
 using EcommWebApi.Services.Orders;
 using EcommWebApi.Services.Products;
+using EcommWebApi.Services.Share;
 using EcommWebApi.Services.Stock;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
@@ -223,6 +224,64 @@ app.Use(async (context, next) =>
     }
     headers["Content-Security-Policy"] = csp;
     await next();
+});
+
+// Product and category pages are not written out at build time. Readers that
+// do not run the shop (a shared link, a search result) still need the page name,
+// so those routes answer with the app shell and the name filled in.
+app.Use(async (context, next) =>
+{
+    if (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method))
+    {
+        await next();
+        return;
+    }
+
+    var path = context.Request.Path.Value ?? "/";
+    var category = context.Request.Query["category"].ToString();
+    var known = SharePageHtml.Resolve(path, category, _ => null);
+    var isProduct = path.Trim('/').StartsWith("product/", StringComparison.OrdinalIgnoreCase);
+    var isCategory = known.Title != SharePageHtml.ShopName;
+    if (!isProduct && !isCategory)
+    {
+        await next();
+        return;
+    }
+
+    var root = context.RequestServices.GetRequiredService<IWebHostEnvironment>().WebRootPath ?? "";
+    var shell = Path.Combine(root, "index.csr.html");
+    if (!File.Exists(shell))
+    {
+        shell = Path.Combine(root, "index.html");
+    }
+
+    if (!File.Exists(shell))
+    {
+        await next();
+        return;
+    }
+
+    var html = await File.ReadAllTextAsync(shell, context.RequestAborted);
+    try
+    {
+        var db = context.RequestServices.GetRequiredService<ShopDbContext>();
+        var page = await SharePageHtml.FromDatabase(db, path, category, context.RequestAborted);
+        var pageUrl = $"{context.Request.Scheme}://{context.Request.Host}{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}";
+        html = SharePageHtml.Apply(html, page, pageUrl);
+    }
+    catch (Exception ex) when (ex is not OperationCanceledException)
+    {
+        _ = ex;
+    }
+
+    context.Response.ContentType = "text/html; charset=utf-8";
+    if (HttpMethods.IsHead(context.Request.Method))
+    {
+        context.Response.ContentLength = Encoding.UTF8.GetByteCount(html);
+        return;
+    }
+
+    await context.Response.WriteAsync(html, context.RequestAborted);
 });
 
 // A prerendered page lives at <route>/index.html: serve it at <route> itself,

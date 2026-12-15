@@ -1,5 +1,5 @@
-import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NgClass, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject, signal } from '@angular/core';
 import { BreakpointDirective } from '../directives/breakpoint.directive';
 import { scopeIntroKey } from '../models/constants';
 import { SpinnerService } from '../services/spinner.service';
@@ -40,7 +40,8 @@ function shouldPlayIntro(): boolean {
 })
 export class HomeContainerComponent {
   private readonly spinner = inject(SpinnerService);
-  readonly playIntro = signal(shouldPlayIntro());
+  /** Prerendered HTML is the page itself, without the intro. */
+  readonly playIntro = signal(isPlatformBrowser(inject(PLATFORM_ID)) && shouldPlayIntro());
 
   constructor() {
     if (this.playIntro()) {

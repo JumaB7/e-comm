@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 
 /**
  * Opaque session keys in sessionStorage only (never localStorage) — limits XSS persistence.
@@ -6,6 +7,10 @@ import { Injectable } from '@angular/core';
  */
 @Injectable({ providedIn: 'root' })
 export class SessionStoreService {
+  /** Storage exists only in the browser: prerendering runs without it. */
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly session = this.browser ? sessionStorage : null;
+  private readonly local = this.browser ? localStorage : null;
   private readonly tokenKey = 'veld-token';
   private readonly refreshTokenKey = 'veld-refresh-token';
   private readonly bagKey = 'veld-bag';
@@ -20,43 +25,43 @@ export class SessionStoreService {
   ] as const;
 
   getToken(): string | null {
-    return sessionStorage.getItem(this.tokenKey);
+    return this.session?.getItem(this.tokenKey) ?? null;
   }
 
   setToken(token: string): void {
     this.scrubTokenFromLocalStorage();
-    sessionStorage.setItem(this.tokenKey, token);
+    this.session?.setItem(this.tokenKey, token);
   }
 
   clearToken(): void {
-    sessionStorage.removeItem(this.tokenKey);
+    this.session?.removeItem(this.tokenKey);
     this.scrubTokenFromLocalStorage();
   }
 
   getRefreshToken(): string | null {
-    return sessionStorage.getItem(this.refreshTokenKey);
+    return this.session?.getItem(this.refreshTokenKey) ?? null;
   }
 
   setRefreshToken(token: string): void {
     this.scrubTokenFromLocalStorage();
-    sessionStorage.setItem(this.refreshTokenKey, token);
+    this.session?.setItem(this.refreshTokenKey, token);
   }
 
   clearRefreshToken(): void {
-    sessionStorage.removeItem(this.refreshTokenKey);
+    this.session?.removeItem(this.refreshTokenKey);
     this.scrubTokenFromLocalStorage();
   }
 
   getBag(): string | null {
-    return sessionStorage.getItem(this.bagKey);
+    return this.session?.getItem(this.bagKey) ?? null;
   }
 
   setBag(raw: string): void {
-    sessionStorage.setItem(this.bagKey, raw);
+    this.session?.setItem(this.bagKey, raw);
   }
 
   clearBag(): void {
-    sessionStorage.removeItem(this.bagKey);
+    this.session?.removeItem(this.bagKey);
   }
 
   stashBagFor(email: string, raw: string): void {
@@ -66,7 +71,7 @@ export class SessionStoreService {
     }
     const map = this.readBagsByEmail();
     map[key] = raw;
-    sessionStorage.setItem(this.bagsByEmailKey, JSON.stringify(map));
+    this.session?.setItem(this.bagsByEmailKey, JSON.stringify(map));
   }
 
   takeStashedBag(email: string): string | null {
@@ -78,28 +83,28 @@ export class SessionStoreService {
     const raw = map[key] ?? null;
     if (raw !== null) {
       delete map[key];
-      sessionStorage.setItem(this.bagsByEmailKey, JSON.stringify(map));
+      this.session?.setItem(this.bagsByEmailKey, JSON.stringify(map));
     }
     return raw;
   }
 
   getReceipt(): string | null {
-    return sessionStorage.getItem(this.receiptKey);
+    return this.session?.getItem(this.receiptKey) ?? null;
   }
 
   setReceipt(key: string): void {
-    sessionStorage.setItem(this.receiptKey, key);
+    this.session?.setItem(this.receiptKey, key);
   }
 
   clearReceipt(): void {
-    sessionStorage.removeItem(this.receiptKey);
+    this.session?.removeItem(this.receiptKey);
   }
 
   /** Removes old app-written profile copies; identity lives in the JWT + memory. */
   scrubLegacyProfileKeys(): void {
     for (const key of this.legacyProfileKeys) {
-      sessionStorage.removeItem(key);
-      localStorage.removeItem(key);
+      this.session?.removeItem(key);
+      this.local?.removeItem(key);
     }
     this.scrubTokenFromLocalStorage();
   }
@@ -111,13 +116,13 @@ export class SessionStoreService {
   }
 
   private scrubTokenFromLocalStorage(): void {
-    localStorage.removeItem(this.tokenKey);
-    localStorage.removeItem(this.refreshTokenKey);
+    this.local?.removeItem(this.tokenKey);
+    this.local?.removeItem(this.refreshTokenKey);
   }
 
   private readBagsByEmail(): Record<string, string> {
     try {
-      const raw = sessionStorage.getItem(this.bagsByEmailKey);
+      const raw = this.session?.getItem(this.bagsByEmailKey);
       if (!raw) {
         return {};
       }

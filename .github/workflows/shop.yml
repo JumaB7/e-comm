@@ -100,6 +100,7 @@ jobs:
           test -f api/EcommWebApi.dll
           test -f api/EcommWebApi.runtimeconfig.json
           test -f api/wwwroot/index.html
+          test -f api/wwwroot/index.csr.html
           test ! -d api/api
 
       - name: Sign in to Azure

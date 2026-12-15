@@ -225,14 +225,31 @@ app.Use(async (context, next) =>
     await next();
 });
 
+// A prerendered page lives at <route>/index.html: serve it at <route> itself,
+// without the trailing-slash redirect the default files middleware would send.
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value?.TrimEnd('/');
+    if (!string.IsNullOrEmpty(path) && !Path.HasExtension(path)
+        && app.Environment.WebRootFileProvider.GetFileInfo($"{path}/index.html").Exists)
+    {
+        context.Request.Path = $"{path}/index.html";
+    }
+    await next();
+});
 app.UseDefaultFiles();
 app.UseStaticFiles();
+// Routing after static files: otherwise the fallback below claims "/" and the
+// prerendered pages before the static file middleware can serve them.
+app.UseRouting();
 app.UseCors("EcommWebApp");
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
-app.MapFallbackToFile("index.html");
+// Prerendered pages (index.html is the home page) are served as static files.
+// Every other route gets the empty app shell that renders in the browser.
+app.MapFallbackToFile("index.csr.html");
 
 app.Run();
 

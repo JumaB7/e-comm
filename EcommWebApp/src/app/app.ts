@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LoadingOverlayComponent } from './spinner/loading-overlay.component';
+import { PageTitleService } from './services/page-title.service';
 import { ToastComponent } from './toast/toast.component';
 
 @Component({
@@ -9,4 +10,8 @@ import { ToastComponent } from './toast/toast.component';
   template: '<router-outlet /><app-toast /><app-loading-overlay />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {}
+export class App {
+  constructor() {
+    inject(PageTitleService);
+  }
+}

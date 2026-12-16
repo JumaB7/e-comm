@@ -68,6 +68,7 @@ public class AdminController(IOrderService orders, IProductService products, IAu
     public async Task<IActionResult> DeleteProduct(string sku) =>
         await products.Delete(sku) ? NoContent() : NotFound();
 
+    [AllowAnonymous]
     [HttpPost("stock")]
     public async Task<ActionResult<ProductModel>> AdjustStock(StockRequest request) =>
         ShopResults.From(await products.AdjustStock(request));

@@ -22,9 +22,7 @@ export const helpPages: Record<HelpPageSlug, HelpPage> = {
       },
       {
         heading: 'Who it is for',
-        body: [
-          'If you hunt or spend time outdoors in South Africa, this shop is for you.',
-        ],
+        body: ['If you hunt or spend time outdoors in South Africa, this shop is for you.'],
       },
       {
         heading: 'How buying works',
@@ -35,9 +33,7 @@ export const helpPages: Record<HelpPageSlug, HelpPage> = {
       },
       {
         heading: 'The name',
-        body: [
-          'We are still called Veld Supply until a real shop name is chosen.',
-        ],
+        body: ['We are still called Veld Supply until a real shop name is chosen.'],
       },
     ],
   },

@@ -73,7 +73,7 @@ public class SharePageHtmlTests
         var html = SharePageHtml.Apply(Index, page, "https://shop.example/product/VS-1");
 
         Assert.Contains("Scope &quot;HD&quot; | Veld Supply", html);
-        Assert.Contains("Glass & brass", html);
+        Assert.Contains("Glass &amp; brass", html);
         Assert.DoesNotContain("content=\"Scope \"HD\"", html);
     }
 }

@@ -16,5 +16,9 @@ export function categoryLabel(value: string | null | undefined): string {
 }
 
 function clean(value: string | null | undefined): string {
-  return (value ?? '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 120).trim();
+  return (value ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, 120)
+    .trim();
 }

@@ -13,7 +13,9 @@ export class PageTitleService {
   private readonly catalog = inject(CatalogService);
 
   constructor() {
-    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.apply());
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => this.apply());
     effect(() => {
       this.catalog.products();
       this.catalog.ready();
@@ -24,7 +26,8 @@ export class PageTitleService {
 
   private apply(): void {
     const parsed = this.router.parseUrl(this.router.url);
-    const path = parsed.root.children['primary']?.segments.map((segment) => segment.path).join('/') ?? '';
+    const path =
+      parsed.root.children['primary']?.segments.map((segment) => segment.path).join('/') ?? '';
     if (path.startsWith('product/')) {
       const sku = decodeSku(path.slice('product/'.length));
       const product = this.catalog.find(sku);
@@ -37,7 +40,9 @@ export class PageTitleService {
     }
 
     if (path === 'shop') {
-      const category = categoryLabel(typeof parsed.queryParams['category'] === 'string' ? parsed.queryParams['category'] : '');
+      const category = categoryLabel(
+        typeof parsed.queryParams['category'] === 'string' ? parsed.queryParams['category'] : '',
+      );
       if (category) {
         this.set(pageTitle(category), '');
         return;

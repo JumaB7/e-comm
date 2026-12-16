@@ -29,12 +29,13 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: AdminShellContainerComponent,
+    canActivate: [adminGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'orders' },
-      { path: 'orders', component: OrdersContainerComponent, canActivate: [adminGuard] },
-      { path: 'orders/:id', component: OrderContainerComponent, canActivate: [adminGuard] },
-      { path: 'products', component: AdminProductsContainerComponent, canActivate: [adminGuard] },
-      { path: 'sales', component: SalesContainerComponent, canActivate: [adminGuard] },
+      { path: 'orders', component: OrdersContainerComponent },
+      { path: 'orders/:id', component: OrderContainerComponent },
+      { path: 'products', component: AdminProductsContainerComponent },
+      { path: 'sales', component: SalesContainerComponent },
       { path: 'stock', component: StockContainerComponent },
       { path: '**', redirectTo: '/error/404' },
     ],

@@ -18,7 +18,6 @@ import { CheckoutResponse, OrderSummary, ShopOrder } from '../models/order.model
 import { Product } from '../models/product.model';
 import { SalesReport } from '../models/sales.model';
 import { apiMessage } from './api-message';
-import { readAuthClaims } from './jwt-claims';
 import { SessionStoreService } from './session-store.service';
 import { SpinnerService } from './spinner.service';
 
@@ -147,9 +146,7 @@ export class CatalogService {
           products.map((item) => (item.sku === product.sku ? product : item)),
         );
         this.markLocalCatalogFresh();
-        if (readAuthClaims(this.session.getToken())?.role === 'Admin') {
-          this.loadAdmin();
-        }
+        this.loadAdmin();
       });
   }
 

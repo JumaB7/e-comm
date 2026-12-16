@@ -70,10 +70,8 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
         );
       }
 
-      const stockAdjust = request.url.includes('/api/admin/stock');
       if (
         !authForm &&
-        !stockAdjust &&
         !staleAuthFailure &&
         (error.status === 401 || (error.status === 403 && request.url.includes('/api/admin')))
       ) {

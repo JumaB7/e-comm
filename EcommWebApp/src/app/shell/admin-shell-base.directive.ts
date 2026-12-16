@@ -1,8 +1,6 @@
 import { Directive, inject } from '@angular/core';
 import { CatalogService } from '../services/catalog.service';
 import { AuthService } from '../services/auth.service';
-import { readAuthClaims } from '../services/jwt-claims';
-import { SessionStoreService } from '../services/session-store.service';
 
 @Directive()
 export class AdminShellBaseDirective {
@@ -15,9 +13,7 @@ export class AdminShellBaseDirective {
   ];
 
   constructor() {
-    if (readAuthClaims(inject(SessionStoreService).getToken())?.role === 'Admin') {
-      inject(CatalogService).loadAdmin();
-    }
+    inject(CatalogService).loadAdmin();
   }
 
   signOut(): void {

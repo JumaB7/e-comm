@@ -9,6 +9,7 @@ import { SalesContainerComponent } from './admin/sales/sales-container.component
 import { StockContainerComponent } from './admin/stock/stock-container.component';
 import { CheckoutContainerComponent } from './checkout/checkout-container.component';
 import { HomeContainerComponent } from './home/home-container.component';
+import { OrderLookupContainerComponent } from './orders/order-lookup-container.component';
 import { PaidContainerComponent } from './paid/paid-container.component';
 import { PayContainerComponent } from './pay/pay-container.component';
 import { ProductContainerComponent } from './product/product-container.component';
@@ -66,6 +67,7 @@ export const routes: Routes = [
       { path: 'help/:page', component: HelpContainerComponent },
       { path: 'pay', component: PayContainerComponent },
       { path: 'paid', component: PaidContainerComponent },
+      { path: 'orders/:orderId', component: OrderLookupContainerComponent },
       { path: 'error/:code', component: ErrorContainerComponent },
       { path: '**', component: ErrorContainerComponent },
     ],

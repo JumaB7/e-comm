@@ -46,6 +46,8 @@ export class CatalogService {
   readonly sales = signal<SalesReport | null>(null);
   readonly receipt = signal<ShopOrder | null>(null);
   readonly receiptReady = signal(false);
+  readonly lookupOrder = signal<ShopOrder | null>(null);
+  readonly lookupOrderReady = signal(false);
 
   constructor() {
     this.ensureProducts();
@@ -305,6 +307,21 @@ export class CatalogService {
       .subscribe((order) => {
         this.myOrder.set(order);
         this.myOrderReady.set(true);
+      });
+  }
+
+  loadLookupOrder(number: string): void {
+    this.lookupOrderReady.set(false);
+    this.lookupOrder.set(null);
+    this.spinner
+      .pending(
+        this.http
+          .get<ShopOrder>(`/api/orders/${encodeURIComponent(number)}`)
+          .pipe(catchError(() => of(null))),
+      )
+      .subscribe((order) => {
+        this.lookupOrder.set(order);
+        this.lookupOrderReady.set(true);
       });
   }
 

@@ -1,12 +1,15 @@
-import { Directive, computed, inject } from '@angular/core';
+import { Directive, PLATFORM_ID, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
 import { CatalogService } from '../services/catalog.service';
+import { PRODUCT_LIST_COLLECTOR, takeProductListReport } from './product-list-usage';
 
 @Directive()
 export class ShopPageBaseDirective {
   private readonly catalog = inject(CatalogService);
+  private readonly reportState = { reported: false };
   readonly filters = [
     { label: 'ALL', category: '' },
     { label: 'OPTICS', category: 'Optics' },
@@ -33,4 +36,18 @@ export class ShopPageBaseDirective {
     });
   });
   readonly countLabel = computed(() => `${this.visible().length} products`);
+
+  constructor() {
+    const platformId = inject(PLATFORM_ID);
+    const collector = inject(PRODUCT_LIST_COLLECTOR);
+    effect(() => {
+      if (!isPlatformBrowser(platformId)) {
+        return;
+      }
+      const body = takeProductListReport(this.reportState, this.catalog.ready(), this.visible());
+      if (body !== null) {
+        collector.collect(body);
+      }
+    });
+  }
 }

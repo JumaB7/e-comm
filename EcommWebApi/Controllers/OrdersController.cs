@@ -11,6 +11,17 @@ namespace EcommWebApi.Controllers;
 [Route("api/orders")]
 public class OrdersController(IOrderService orders) : ControllerBase
 {
+    [HttpGet("{number}")]
+    public async Task<ActionResult<OrderModel>> Lookup(string number)
+    {
+        if (number is "receipt" or "mine")
+        {
+            return NotFound();
+        }
+        var order = await orders.Get(number);
+        return order is null ? NotFound() : order;
+    }
+
     [HttpGet("receipt/{key}")]
     public async Task<ActionResult<OrderModel>> Receipt(string key)
     {

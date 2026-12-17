@@ -1,4 +1,4 @@
-export type HelpPageSlug = 'about' | 'delivery' | 'returns' | 'contact';
+export type HelpPageSlug = 'delivery' | 'returns' | 'contact';
 
 export interface HelpPage {
   slug: HelpPageSlug;
@@ -8,35 +8,6 @@ export interface HelpPage {
 }
 
 export const helpPages: Record<HelpPageSlug, HelpPage> = {
-  about: {
-    slug: 'about',
-    title: 'About us',
-    summary:
-      'Hunting and outdoor gear, sold online, with VAT in the price and courier across South Africa.',
-    sections: [
-      {
-        heading: 'What we sell',
-        body: [
-          'We sell gear for the hunt and for time outdoors: optics, apparel, knives and camping supplies.',
-        ],
-      },
-      {
-        heading: 'Who it is for',
-        body: ['If you hunt or spend time outdoors in South Africa, this shop is for you.'],
-      },
-      {
-        heading: 'How buying works',
-        body: [
-          'You can buy online. The price you see already includes VAT.',
-          'We send orders by courier across South Africa.',
-        ],
-      },
-      {
-        heading: 'The name',
-        body: ['We are still called Veld Supply until a real shop name is chosen.'],
-      },
-    ],
-  },
   delivery: {
     slug: 'delivery',
     title: 'Delivery',
@@ -117,5 +88,5 @@ export const helpPages: Record<HelpPageSlug, HelpPage> = {
 };
 
 export function isHelpPageSlug(value: string): value is HelpPageSlug {
-  return value === 'about' || value === 'delivery' || value === 'returns' || value === 'contact';
+  return value === 'delivery' || value === 'returns' || value === 'contact';
 }
